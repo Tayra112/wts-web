@@ -26,15 +26,15 @@ const statusLabel = {
       <div class="cards">
         {events.map((event) => (
           <article class="card">
-            <a class="card-img placeholder" href={withBase(`evenements/${event.slug}/`)}>
+            <a class="card-img placeholder" href={withBase(`evenements/${event.id}/`)}>
               <img src={withBase(event.data.image?.replace(/^\//, "") || "images/placeholders/default.svg")} alt={event.data.imageAlt || event.data.title} loading="lazy" />
             </a>
             <div class="card-body">
               <div class="card-meta">{statusLabel[event.data.status]}</div>
-              <h3><a href={withBase(`evenements/${event.slug}/`)} style="text-decoration:none;color:inherit;">{event.data.title}</a></h3>
+              <h3><a href={withBase(`evenements/${event.id}/`)} style="text-decoration:none;color:inherit;">{event.data.title}</a></h3>
               <p class="muted" style="font-size:0.9rem;margin-top:-4px;">{event.data.dateLabel}</p>
               <p>{event.data.summary}</p>
-              <a class="card-link" href={withBase(`evenements/${event.slug}/`)}>Voir les détails →</a>
+              <a class="card-link" href={withBase(`evenements/${event.id}/`)}>Voir les détails →</a>
             </div>
           </article>
         ))}
