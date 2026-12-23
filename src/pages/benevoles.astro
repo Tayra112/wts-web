@@ -1,8 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const base = import.meta.env.BASE_URL;
-const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
 ---
 <BaseLayout title="Bénévoles" description="Rejoignez les bénévoles du comité Welcome to Sart et aidez à faire vivre les événements de Sart-Messire-Guillaume.">
   <section class="page-hero">

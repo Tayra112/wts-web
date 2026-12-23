@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { withBase } from "../utils/url";
 
 interface Props {
   title: string;
@@ -8,8 +9,6 @@ interface Props {
 }
 
 const { title, description = "Welcome to Sart — ASBL organisant des événements conviviaux à Sart-Messire-Guillaume (Court-Saint-Étienne).", image } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
 const nav = [
   { href: withBase(""), label: "Accueil" },
   { href: withBase("evenements/"), label: "Événements" },
