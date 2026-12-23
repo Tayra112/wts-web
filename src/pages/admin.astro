@@ -1,0 +1,23 @@
+---
+import { withBase } from "../utils/url";
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Welcome to Sart</title>
+    <meta name="robots" content="noindex" />
+    <link rel="cms-config-url" href={withBase("admin/config.yml")} />
+  </head>
+  <body>
+    <!--
+      Decap CMS (admin non-tech).
+      - En local : `npm run dev` + `npx decap-server` (2e terminal), puis /wts-web/admin/
+      - Sur GitHub Pages (démo) : nécessite la config OAuth (backend git-gateway).
+      - Sur le serveur du comité : backend à configurer lors de la mise en production.
+      Voir README.md.
+    -->
+    <script is:inline src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  </body>
+</html>

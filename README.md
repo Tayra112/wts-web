@@ -81,7 +81,8 @@ Pour que l'admin `/admin/` fonctionne en production, il faut configurer le `back
 - `src/layouts/BaseLayout.astro` — gabarit (header/footer)
 - `src/styles/global.css` — styles
 - `public/images/` — logos et images
-- `public/admin/` — interface d'édition Decap CMS
+- `src/pages/admin.astro` — page d'édition Decap CMS (`/wts-web/admin/`)
+- `public/admin/config.yml` — configuration Decap CMS
 
 ## À faire avant mise en production
 
