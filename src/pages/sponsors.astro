@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+---
+<BaseLayout title="Sponsors" description="Soutenez le Comité des Fêtes de Sart-Messire-Guillaume. Découvrez nos formules de sponsoring local.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Partenaires</span>
+      <h1>Devenir sponsor</h1>
+      <p class="lead">Soutenez les événements du village et offrez de la visibilité durable à votre entreprise locale.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container event-layout">
+      <div class="event-main prose">
+        <h2>Soutenir le comité des fêtes</h2>
+        <p>Le Comité des Fêtes de Sart-Messire-Guillaume (ASBL), composé de 40 bénévoles, organise chaque année une dizaine d'événements majeurs qui rassemblent un public nombreux : les apéros sartois, la fête de septembre (4 jours), le marché de Noël, la brocante, Halloween, Pâques, Saint-Nicolas, ainsi que diverses animations locales.</p>
+
+        <p>Afin de continuer à accueillir le public dans de bonnes conditions, nous souhaitons compléter notre matériel par l'achat de nouvelles tonnelles pliantes. Celles-ci seront utilisées lors de quasi tous nos événements, en toute saison.</p>
+
+        <h2>Contreparties pour les sponsors</h2>
+        <ul>
+          <li>Le flocage de votre logo sur le matériel financé ;</li>
+          <li>Une visibilité de votre entreprise sur TV Led lors de la fête du mois de septembre ;</li>
+          <li>Un remerciement sur les réseaux sociaux lors de nos événements ;</li>
+          <li>L'apparition de votre logo sur notre flyer de début d'année (distribué dans les boîtes aux lettres du village) ;</li>
+          <li>Une facture émise par le comité, vous permettant d'intégrer l'achat dans vos frais professionnels.</li>
+        </ul>
+
+        <p>Plusieurs logos pouvant être apposés sur une même tonnelle, votre entreprise peut également choisir de ne sponsoriser qu'une partie du financement, tout en bénéficiant d'une visibilité durable.</p>
+
+        <h2>Formules</h2>
+        <div class="cards" style="grid-template-columns: repeat(2, 1fr); margin: 20px 0;">
+          <div class="info-box">
+            <h3>Tonnelle pliante Solid 3 × 3 m</h3>
+            <p class="muted">Blanche — parois, sac de transport, 4 ancrages, gouttière de jonction, bannière amovible imprimée avec votre publicité.</p>
+            <p><strong>1.200 € TTC</strong> <span class="muted">(10% de réduction fabricant inclus)</span></p>
+          </div>
+          <div class="info-box">
+            <h3>Tonnelle pliante Solid 3 × 6 m</h3>
+            <p class="muted">Blanche — parois, sac de transport, 6 ancrages, gouttière de jonction, bannière amovible imprimée avec votre publicité.</p>
+            <p><strong>1.859 € TTC</strong> <span class="muted">(10% de réduction fabricant inclus)</span></p>
+          </div>
+        </div>
+
+        <p>Nous serions particulièrement heureux de vous compter parmi nos sponsors permanents et restons à votre disposition pour discuter d'une formule adaptée.</p>
+
+        <p><a class="btn" href="mailto:fred.bary@hotmail.com?subject=Sponsoring%20-%20Welcome%20to%20Sart">Contacter le comité pour un sponsoring</a></p>
+        <p class="muted" style="font-size:0.95rem;">Contact sponsoring : <a href="mailto:fred.bary@hotmail.com">fred.bary@hotmail.com</a></p>
+      </div>
+
+      <aside class="event-aside">
+        <div class="info-box">
+          <h3>En bref</h3>
+          <ul class="info-list">
+            <li><strong>Qui</strong>ASBL Comité des Fêtes de Sart-Messire-Guillaume</li>
+            <li><strong>Bénévoles</strong>40 personnes</li>
+            <li><strong>Événements</strong>~10 par an</li>
+            <li><strong>Contact</strong><a href="mailto:fred.bary@hotmail.com">fred.bary@hotmail.com</a></li>
+          </ul>
+        </div>
+        <div class="info-box" style="background:var(--green-pale);">
+          <p style="margin:0;color:#3f5a40;"><strong>Merci</strong> aux partenaires qui soutiennent la vie du village.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

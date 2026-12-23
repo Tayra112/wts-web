@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+const events = (await getCollection("events")).sort((a, b) => a.data.order - b.data.order);
+const statusLabel = {
+  "a-venir": "À venir",
+  "inscriptions-ouvertes": "Inscriptions ouvertes",
+  "complet": "Complet",
+  "termine": "Terminé",
+};
+---
+<BaseLayout title="Événements" description="Tous les événements organisés par Welcome to Sart à Sart-Messire-Guillaume : trail, soirées, jeux, repas et animations pour toute la famille.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Agenda</span>
+      <h1>Nos événements</h1>
+      <p class="lead">Toute l'année, le comité organise des moments conviviaux à Sart-Messire-Guillaume. Retrouvez ici les infos pratiques et les inscriptions pour chaque événement.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards">
+        {events.map((event) => (
+          <article class="card">
+            <a class="card-img placeholder" href={withBase(`evenements/${event.slug}/`)}>
+              <img src={withBase(event.data.image?.replace(/^\//, "") || "images/placeholders/default.svg")} alt={event.data.imageAlt || event.data.title} loading="lazy" />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">{statusLabel[event.data.status]}</div>
+              <h3><a href={withBase(`evenements/${event.slug}/`)} style="text-decoration:none;color:inherit;">{event.data.title}</a></h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:-4px;">{event.data.dateLabel}</p>
+              <p>{event.data.summary}</p>
+              <a class="card-link" href={withBase(`evenements/${event.slug}/`)}>Voir les détails →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

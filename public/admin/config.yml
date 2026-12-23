@@ -1,0 +1,60 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Pour le test local avec `npx decap-server` (dans un 2e terminal) :
+local_backend: true
+
+media_folder: "public/images/uploads"
+public_folder: "/wts-web/images/uploads"
+
+locale: "fr"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "events"
+    label: "Événements"
+    label_singular: "Événement"
+    folder: "src/content/events"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} — {{dateLabel}} ({{status}})"
+    sortable_fields: ["order", "date", "title"]
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Date (pour tri)", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: "Date affichée", name: "dateLabel", widget: "string", hint: "Ex: Samedi 12 septembre 2026" }
+      - { label: "Heure / horaire", name: "time", widget: "string", required: false, hint: "Ex: À partir de 10h00" }
+      - { label: "Lieu", name: "location", widget: "string", default: "Sart-Messire-Guillaume, Court-Saint-Étienne" }
+      - { label: "Résumé court", name: "summary", widget: "text" }
+      - { label: "Image", name: "image", widget: "image", required: false, hint: "Photo de l'événement (placeholder possible)" }
+      - { label: "Texte alternatif image", name: "imageAlt", widget: "string", required: false }
+      - label: "Statut"
+        name: "status"
+        widget: "select"
+        options:
+          - { label: "À venir", value: "a-venir" }
+          - { label: "Inscriptions ouvertes", value: "inscriptions-ouvertes" }
+          - { label: "Complet", value: "complet" }
+          - { label: "Terminé", value: "termine" }
+        default: "a-venir"
+      - { label: "Lien d'inscription (Tally / Google Form)", name: "registrationUrl", widget: "string", required: false, hint: "Collez ici le lien du formulaire (Tally recommandé pour la limite de places + Google Sheets)" }
+      - { label: "Texte du bouton d'inscription", name: "registrationLabel", widget: "string", default: "S'inscrire", required: false }
+      - { label: "Code d'intégration embed (optionnel)", name: "registrationEmbed", widget: "string", required: false, hint: "Lien embed Tally: https://tally.so/embed/XXXX (laisser vide pour afficher seulement le bouton)" }
+      - { label: "Mettre en avant sur l'accueil", name: "featured", widget: "boolean", default: false }
+      - { label: "Ordre d'affichage", name: "order", widget: "number", value_type: "int", default: 99 }
+      - { label: "Contact / organisateur (affiché)", name: "contact", widget: "string", required: false }
+      - { label: "Organisateur", name: "organizer", widget: "string", required: false, default: "Welcome to Sart" }
+      - label: "Infos pratiques (liste)"
+        name: "practical"
+        widget: "list"
+        required: false
+        field: { label: "Info", name: "info", widget: "string" }
+      - { label: "Contenu de la page", name: "body", widget: "markdown" }
+

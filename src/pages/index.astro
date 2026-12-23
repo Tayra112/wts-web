@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+const events = (await getCollection("events")).sort((a, b) => a.data.order - b.data.order);
+const featured = events.filter((e) => e.data.featured).slice(0, 3);
+const next = featured[0];
+
+const statusLabel = {
+  "a-venir": "À venir",
+  "inscriptions-ouvertes": "Inscriptions ouvertes",
+  "complet": "Complet",
+  "termine": "Terminé",
+};
+---
+<BaseLayout title="Accueil" description="Welcome to Sart — le comité des fêtes de Sart-Messire-Guillaume. Découvrez nos événements tout au long de l'année et inscrivez-vous facilement.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">ASBL · Comité des fêtes</span>
+        <h1>Bienvenue à Sart-Messire-Guillaume</h1>
+        <p class="lead">Welcome to Sart, c'est une équipe de bénévoles qui fait vivre le village toute l'année : trail, soirées, jeux, repas et moments de convivialité pour petits et grands.</p>
+        <div class="btn-row">
+          <a class="btn" href={withBase("evenements/")}>Voir les événements</a>
+          <a class="btn outline" href={withBase("benevoles/")}>Devenir bénévole</a>
+        </div>
+      </div>
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src={withBase("images/WELCOME2SART_LOGO_MONOCHROME.png")} alt="Welcome to Sart" width="420" height="297" />
+      </div>
+    </div>
+  </section>
+
+  {next && (
+    <section class="section">
+      <div class="container">
+        <div class="hero-card" style="max-width: 920px; margin: 0 auto;">
+          <p class="kicker">Prochain rendez-vous</p>
+          <h2>{next.data.title}</h2>
+          <p class="meta">{next.data.dateLabel}{next.data.location ? ` · ${next.data.location}` : ""}</p>
+          <p>{next.data.summary}</p>
+          <div class="btn-row mt-16">
+            <a class="btn" href={withBase(`evenements/${next.slug}/`)}>Voir l'événement</a>
+            {next.data.registrationUrl && <a class="btn outline" href={withBase(`evenements/${next.slug}/#inscription`)}>{next.data.registrationLabel}</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Tout au long de l'année</span>
+        <h2>Nos événements</h2>
+        <p>Des rendez-vous sportifs, festifs et familiaux qui rassemblent le village. Retrouvez les infos pratiques et inscrivez-vous en quelques clics.</p>
+      </div>
+      <div class="cards">
+        {featured.map((event) => (
+          <article class="card">
+            <a class="card-img placeholder" href={withBase(`evenements/${event.slug}/`)}>
+              <img src={withBase(event.data.image?.replace(/^\//, "") || "images/placeholders/default.svg")} alt={event.data.imageAlt || event.data.title} loading="lazy" />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">{statusLabel[event.data.status]}</div>
+              <h3><a href={withBase(`evenements/${event.slug}/`)} style="text-decoration:none;color:inherit;">{event.data.title}</a></h3>
+              <p class="muted" style="font-size:0.9rem;margin-top:-4px;">{event.data.dateLabel}</p>
+              <p>{event.data.summary}</p>
+              <a class="card-link" href={withBase(`evenements/${event.slug}/`)}>En savoir plus →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="center mt-32"><a class="btn outline" href={withBase("evenements/")}>Tous les événements</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">L'esprit du village</span>
+        <h2>Une ASBL, des bénévoles, un village qui bouge</h2>
+        <p>Le Comité des Fêtes de Sart-Messire-Guillaume (ASBL), composé d'une quarantaine de bénévoles, organise chaque année une dizaine d'événements qui rassemblent un public nombreux : apéros, fête de septembre, trail, marché de Noël, animations pour enfants et bien plus encore.</p>
+        <p>Envie de donner un coup de main ? Il y a toujours une place pour vous.</p>
+        <div class="btn-row mt-16">
+          <a class="btn" href={withBase("benevoles/")}>Rejoindre les bénévoles</a>
+          <a class="btn outline" href={withBase("sponsors/")}>Devenir sponsor</a>
+        </div>
+      </div>
+      <div>
+        <div class="info-box">
+          <h3>Contact</h3>
+          <ul class="info-list">
+            <li><strong>Email</strong><a href="mailto:info@welcometosart.be">info@welcometosart.be</a></li>
+            <li><strong>Lieu</strong>Sart-Messire-Guillaume<br/>1490 Court-Saint-Étienne, Belgique</li>
+            <li><strong>Facebook</strong><a href="https://www.facebook.com/WelcomeToSart/" target="_blank" rel="noopener noreferrer">Welcome to Sart</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const events = await getCollection("events");
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const { Content } = await event.render();
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+const statusLabel = {
+  "a-venir": "À venir",
+  "inscriptions-ouvertes": "Inscriptions ouvertes",
+  "complet": "Complet",
+  "termine": "Terminé",
+};
+const isPast = event.data.status === "termine";
+const canRegister = event.data.registrationUrl && !isPast;
+const hasEmbed = !!event.data.registrationEmbed;
+---
+<BaseLayout title={event.data.title} description={event.data.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p><a href={withBase("evenements/")} style="text-decoration:none;font-weight:700;">← Tous les événements</a></p>
+      <span class="eyebrow">{statusLabel[event.data.status]}</span>
+      <h1>{event.data.title}</h1>
+      <p class="lead">{event.data.summary}</p>
+      <div class="btn-row mt-16">
+        {canRegister && <a class="btn" href="#inscription">{event.data.registrationLabel}</a>}
+        <a class="btn outline" href={withBase("contact/")}>Une question ?</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container event-layout">
+      <div class="event-main prose">
+        {event.data.image && (
+          <img src={withBase(event.data.image.replace(/^\//, ""))} alt={event.data.imageAlt || event.data.title} style="border-radius:8px;border:1px solid var(--line);margin-bottom:24px;width:100%;" loading="eager" />
+        )}
+        <Content />
+      </div>
+
+      <aside class="event-aside">
+        <div class="info-box">
+          <h3>Infos pratiques</h3>
+          <ul class="info-list">
+            <li><strong>Date</strong>{event.data.dateLabel}</li>
+            {event.data.time && <li><strong>Horaire</strong>{event.data.time}</li>}
+            <li><strong>Lieu</strong>{event.data.location}</li>
+            {event.data.organizer && <li><strong>Organisation</strong>{event.data.organizer}</li>}
+            {event.data.contact && <li><strong>Contact</strong>{event.data.contact}</li>}
+            <li><strong>Contact général</strong><a href="mailto:info@welcometosart.be">info@welcometosart.be</a></li>
+          </ul>
+          {canRegister && <p class="mt-24 mb-0"><a class="btn" href="#inscription" style="width:100%;text-align:center;">{event.data.registrationLabel}</a></p>}
+        </div>
+        {event.data.practical && event.data.practical.length > 0 && (
+          <div class="info-box">
+            <h3>À savoir</h3>
+            <ul style="margin:0;padding-left:18px;color:#444;">
+              {event.data.practical.map((item) => <li style="margin-bottom:8px;">{item}</li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt" id="inscription">
+    <div class="container" style="max-width: 920px;">
+      <div class="section-title">
+        <span class="eyebrow">Inscription</span>
+        <h2>Participer à cet événement</h2>
+        <p>Inscription simple en ligne. Les réponses peuvent être enregistrées automatiquement dans un tableau Google Sheets (Drive).</p>
+      </div>
+
+      <div class="register-block">
+        {isPast ? (
+          <p class="notice mb-0">Cet événement est terminé. Les inscriptions sont closes.</p>
+        ) : canRegister ? (
+          <>
+            <h3>{event.data.registrationLabel}</h3>
+            <p>Le bouton ci-dessous ouvre le formulaire d'inscription. Pour la version finale, remplacez le lien par votre formulaire <strong>Tally</strong> (recommandé : limite de places max + synchronisation automatique vers Google Sheets).</p>
+            <div class="btn-row mt-16">
+              <a class="btn" href={event.data.registrationUrl} target="_blank" rel="noopener noreferrer">Ouvrir le formulaire d'inscription</a>
+              <span class="muted" style="font-size:0.92rem;">Réponses → Google Sheets automatique (via Tally)</span>
+            </div>
+            {hasEmbed ? (
+              <div class="tally-embed">
+                <iframe src={event.data.registrationEmbed} title={`Inscription — ${event.data.title}`} loading="lazy"></iframe>
+              </div>
+            ) : (
+              <div class="tally-placeholder">
+                <strong>Emplacement du formulaire intégré (Tally).</strong>
+                <p class="mt-8 mb-0">Pour intégrer le formulaire : dans Tally, copiez le lien d'intégration (<code>https://tally.so/embed/...</code>) puis collez-le dans le champ <em>Embed inscription</em> de l'événement (via l'admin). Le bouton ci-dessus fonctionne déjà avec le lien d'inscription.</p>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <h3>Inscriptions à venir</h3>
+            <p class="mb-0">Le formulaire d'inscription pour cet événement n'est pas encore disponible. Revenez bientôt, ou contactez-nous à <a href="mailto:info@welcometosart.be">info@welcometosart.be</a>.</p>
+          </>
+        )}
+      </div>
+
+      <p class="muted center mt-16" style="font-size:0.92rem;">Astuce comité : créez le formulaire dans Tally, activez la limite de places et la connexion Google Sheets — le lien reste le même sur le site.</p>
+    </div>
+  </section>
+</BaseLayout>

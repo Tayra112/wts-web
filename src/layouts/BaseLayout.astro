@@ -1,0 +1,133 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = "Welcome to Sart — ASBL organisant des événements conviviaux à Sart-Messire-Guillaume (Court-Saint-Étienne).", image } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+const nav = [
+  { href: withBase(""), label: "Accueil" },
+  { href: withBase("evenements/"), label: "Événements" },
+  { href: withBase("benevoles/"), label: "Bénévoles" },
+  { href: withBase("sponsors/"), label: "Sponsors" },
+  { href: withBase("contact/"), label: "Contact" },
+];
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Welcome to Sart</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={withBase("images/BLASON_CFSMG_MONOCHROME.png")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    {image && <meta property="og:image" content={image} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Passer au contenu</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={withBase("")} aria-label="Welcome to Sart - Accueil">
+          <img src={withBase("images/BLASON_CFSMG_MONOCHROME.png")} alt="Blason Welcome to Sart" width="68" height="68" />
+          <div class="brand-name">
+            Welcome to Sart
+            <span>Comité des fêtes · Sart-Messire-Guillaume</span>
+          </div>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+          {nav.map((item) => (
+            <a href={item.href} class={current === item.href ? "active" : ""}>{item.label}</a>
+          ))}
+          <details class="nav-more">
+            <summary>Nos événements ▾</summary>
+            <div class="nav-more-menu">
+              <a href={withBase("evenements/trail-de-sart-messire-guillaume/")}>Trail de Sart-Messire-Guillaume</a>
+              <a href={withBase("evenements/friday-night-smg/")}>Friday night @ SMG</a>
+              <a href={withBase("evenements/aperos-voisins/")}>Apéros voisins</a>
+              <a href={withBase("evenements/petanque/")}>Pétanque</a>
+              <a href={withBase("evenements/les-aventuriers-de-sart/")}>Les Aventuriers de Sart</a>
+              <a href={withBase("evenements/course-aux-bonbons/")}>Course aux bonbons</a>
+              <a href={withBase("evenements/question-pour-un-sartois/")}>Question pour un Sartois</a>
+              <a href={withBase("evenements/repas-cochon-a-la-broche/")}>Repas cochon à la broche</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src={withBase("images/WELCOME2SART_LOGO_MONOCHROME.png")} alt="Welcome to Sart" loading="lazy" />
+          <p>Le Comité des Fêtes de Sart-Messire-Guillaume (ASBL), composé de bénévoles, organise toute l'année des événements conviviaux qui rassemblent le village.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href={withBase("")}>Accueil</a></li>
+            <li><a href={withBase("evenements/")}>Événements</a></li>
+            <li><a href={withBase("benevoles/")}>Devenir bénévole</a></li>
+            <li><a href={withBase("sponsors/")}>Sponsors</a></li>
+            <li><a href={withBase("contact/")}>Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:info@welcometosart.be">info@welcometosart.be</a></li>
+            <li><span style="color:#c6d2c5">Sart-Messire-Guillaume<br />1490 Court-Saint-Étienne, Belgique</span></li>
+            <li><a href="https://www.facebook.com/WelcomeToSart/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {new Date().getFullYear()} Welcome to Sart · ASBL Comité des Fêtes de Sart-Messire-Guillaume</span>
+        <span><a href={withBase("mentions-legales/")}>Mentions légales</a></span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector('[data-nav-toggle]');
+      const nav = document.getElementById('main-nav');
+      btn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .skip-link:focus {
+    left: 16px;
+    top: 16px;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    background: #fff;
+    z-index: 999;
+    border-radius: 4px;
+  }
+</style>

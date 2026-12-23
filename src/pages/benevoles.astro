@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+const withBase = (path = "") => `${base}${path}`.replace(/\/+/g, "/").replace(":/", "://");
+---
+<BaseLayout title="Bénévoles" description="Rejoignez les bénévoles du comité Welcome to Sart et aidez à faire vivre les événements de Sart-Messire-Guillaume.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">S'impliquer</span>
+      <h1>Devenir bénévole</h1>
+      <p class="lead">Le comité des fêtes, c'est avant tout une bande de bénévoles. Un coup de main ponctuel ou régulier : chaque aide compte pour faire vivre le village.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container event-layout">
+      <div class="event-main prose">
+        <h2>Envie de donner un coup de main ?</h2>
+        <p>Le Comité des Fêtes de Sart-Messire-Guillaume (ASBL) organise toute l'année des événements qui rassemblent le village : trail, apéros, fête de septembre, marché de Noël, animations pour enfants…</p>
+        <p>Pour que tout se passe bien, nous avons besoin de bénévoles : montage, accueil, bar, inscriptions, rangement, ou simplement un coup de main le jour J. <strong>Pas besoin d'expérience</strong>, juste de bonne humeur.</p>
+
+        <div class="placeholder-photo">Photo de l'équipe bénévole (à remplacer)</div>
+
+        <h2>Comment participer ?</h2>
+        <p>Contactez-nous par email et dites-nous sur quel(s) événement(s) vous aimeriez aider. Vous pouvez aussi répondre aux appels à bénévoles publiés avant chaque événement.</p>
+        <p><a class="btn" href="mailto:info@welcometosart.be?subject=B%C3%A9n%C3%A9vole%20-%20Welcome%20to%20Sart">Je veux aider</a></p>
+        <p class="muted mt-16" style="font-size:0.95rem;">Le formulaire bénévole en ligne (type Google Form / Tally) pourra être ajouté ici dès qu'il sera prêt — même principe que les inscriptions événements.</p>
+      </div>
+
+      <aside class="event-aside">
+        <div class="info-box">
+          <h3>Contact bénévoles</h3>
+          <ul class="info-list">
+            <li><strong>Email</strong><a href="mailto:info@welcometosart.be">info@welcometosart.be</a></li>
+            <li><strong>Lieu</strong>Sart-Messire-Guillaume<br/>1490 Court-Saint-Étienne</li>
+          </ul>
+        </div>
+        <div class="info-box" style="background:var(--green-pale);">
+          <h3>Pourquoi nous rejoindre ?</h3>
+          <ul style="margin:0;padding-left:18px;color:#3f5a40;">
+            <li style="margin-bottom:8px;">Rencontrer les gens du village</li>
+            <li style="margin-bottom:8px;">Participer à des événements conviviaux</li>
+            <li style="margin-bottom:8px;">Aider selon vos disponibilités</li>
+            <li style="margin-bottom:0;">Bonne ambiance garantie</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
